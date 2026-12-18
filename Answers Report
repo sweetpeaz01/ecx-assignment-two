@@ -1,0 +1,23 @@
+From what I have learned, an iterable is basically any object you can loop over one item at a time. The main built-in ones are lists, tuples, 
+strings, ranges, dictionaries, and sets (plus lazy iterators like generators).
+
+Lists, tuples, strings, and ranges are all sequences, which means they keep their items in a specific order. You access data in them using indexing, like grabbing the first item 
+with index 0 or the last one with index -1, or slicing to grab a chunk at a time. You can also unpack them directly into variables. Out of these four, only lists are mutable, 
+meaning you can change them after creating them. To add data to a list, you use append() for a single item, extend() for multiple items from another iterable, or insert()
+to put something at a specific spot. To remove data, you use pop() to remove and return an item by index, remove() to delete by value, del to delete an index or slice, or 
+clear() to wipe it out. Useful methods on lists include sort(), reverse(), copy(), count(), and index(). Tuples, strings, and ranges cannot be changed in place, so if you want 
+to "modify" a string or tuple, you create a new one using concatenation or methods like replace(), join(), and split(). Tuples only have count() and index() as methods, while 
+range doesn't store all its numbers in memory—it just generates them as you need them.
+
+Dictionaries store data as key-value pairs and keep the order in which items were inserted. You access values using the key directly, or with get() if you want to avoid an error when 
+a key is missing. You add or update data by assigning to a key, or using update() to merge in another dictionary, and setdefault() to add a key only if it isn't already there. 
+To remove data, you use pop(), popitem() to pull off the last added pair, del, or clear(). What makes dictionaries really useful are their dynamic views: keys(), values(), and 
+items(). Instead of copying the data into a new list, these views update automatically if the dictionary changes, and you can use them directly in loops.
+
+Sets (and their unchangeable version, frozenset) are unordered collections of unique items, which makes them great for removing duplicates and quickly checking if an item exists 
+using the "in" keyword. Because they have no order, you can't index or slice them. Rather, you just loop through them. On a regular set, you add items with add() or update(), and remove 
+them with remove() (which throws an error if the item isn't there), discard() (which doesn't), pop(), or clear(). The best part about sets is their built-in math methods like union(),
+intersection(), difference(), and symmetric_difference(), which let you compare two collections easily.
+
+Finally, there are lazy iterators like generators, map(), filter(), and zip(). They don't store all their data in memory at once; instead, they give you one item at a time when
+you loop over them or call next(). You can't add or remove items from them directly, and once you finish looping through one, it is empty and can't be looped through again.
